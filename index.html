@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moonwhistle Workshop — Laboratory of Tiny Wonders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4efe6; /* parchment */
+      --paper:#efe7d6;
+      --ink:#3b2f2a; /* text */
+      --accent:#ffd76b; /* firefly amber */
+      --muted:#9b8f85;
+      --panel:#fffaf5;
+      --shadow: 0 8px 20px rgba(27,57,36,0.08);
+      --glow: 0 0 18px rgba(255,215,107,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:'Crimson Pro', serif;background:linear-gradient(180deg,var(--bg),#efe7d6);color:var(--ink);
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:32px;
+    }
+    .site{max-width:980px;margin:0 auto;background:var(--panel);border-radius:14px;padding:26px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03)}
+
+    header{display:flex;gap:18px;align-items:center}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:72px;height:72px;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.06))}
+    .brand{line-height:1}
+    .brand h1{font-family:'Kalam', cursive;font-size:20px;margin:0}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+    nav{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+    nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);font-size:13px}
+    .hero{display:flex;gap:20px;margin-top:18px}
+    .hero .copy{flex:1}
+    .hero h2{font-family:'Kalam',cursive;margin:0;font-size:26px}
+    .tag{display:inline-block;margin-top:8px;padding:6px 10px;background:rgba(255,215,107,0.12);border-radius:999px;color:#5b3e00;font-weight:600;font-size:13px}
+
+    .panel{background:var(--paper);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.03)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:14px}
+    .list{display:flex;flex-direction:column;gap:10px}
+
+    .product{display:flex;gap:12px;align-items:center}
+    .product .icon{width:62px;height:62px;border-radius:10px;background:linear-gradient(180deg,#fff,#f7f3ec);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
+    .product h4{margin:0;font-size:16px}
+    .product p{margin:0;font-size:13px;color:var(--muted)}
+
+    footer{margin-top:20px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* cute illustration strip */
+    .illustration{margin-top:12px;background:linear-gradient(180deg,rgba(78,47,87,0.02),transparent);padding:12px;border-radius:10px}
+
+    /* glowing fireflies */
+    .firefly{position:relative}
+    .firefly .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(255,215,107,0.6);opacity:0.95}
+
+    /* responsive */
+    @media (max-width:880px){.grid{grid-template-columns:1fr}.brand h1{font-size:18px}}
+
+    /* small script-friendly styles */
+    .cta{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:10px;background:#fff8e0;border:1px solid rgba(0,0,0,0.03);cursor:pointer}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* 404 style */
+    .error{display:flex;gap:18px;align-items:center;justify-content:center;padding:26px}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="logo">
+        <!-- inline whimsical logo: gear + firefly -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <defs>
+            <radialGradient id="g1" cx="30%" cy="30%">
+              <stop offset="0" stop-color="#fff9e6" />
+              <stop offset="1" stop-color="#ffd76b" />
+            </radialGradient>
+          </defs>
+          <g transform="translate(10,10)">
+            <g>
+              <circle cx="50" cy="50" r="34" fill="#f7f3ec" stroke="#e6dccd" stroke-width="2"/>
+              <g transform="translate(50,50)">
+                <path d="M-6,-36 L6,-36 L14,-28 L22,-22 L28,-14 L36,-6 L36,6 L28,14 L22,22 L14,28 L6,36 L-6,36 L-14,28 L-22,22 L-28,14 L-36,6 L-36,-6 L-28,-14 L-22,-22 L-14,-28 Z" fill="#efe7d6" opacity="0.7"/>
+              </g>
+              <ellipse cx="80" cy="34" rx="10" ry="6" fill="url(#g1)"/>
+              <path d="M70 40 C80 30, 92 34, 96 44" stroke="#ffd76b" stroke-width="2" fill="none" opacity="0.7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="brand">
+        <h1>Moonwhistle Workshop</h1>
+        <p>Laboratory of Tiny Wonders • Elvric Moonwhisper, Senior Whimsy Engineer</p>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#contact">Contact</a>
+      <a href="#certs">Certificates</a>
+    </nav>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="copy">
+          <h2>Welcome to the Moonwhistle Workshop ✨</h2>
+          <div class="tag">If it glows, hums, twinkles, or very gently explodes, we probably built it.</div>
+          <p class="note">Hidden between a squeaky floorboard and the last ember of midnight, Elvric crafts tiny inventions for curious souls. Browse our latest harmless experiments or apply for a trial viewing (safety socks required).</p>
+          <div style="margin-top:12px">
+            <button class="cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Tiny Wonder</button>
+          </div>
+        </div>
+        <aside class="panel" style="width:320px">
+          <h3 style="margin:0 0 8px 0">Latest Curiosities</h3>
+          <div class="list">
+            <div class="product">
+              <div class="icon">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <circle cx="12" cy="12" r="5" fill="url(#g1)" />
+                </svg>
+              </div>
+              <div>
+                <h4>Firefly Pocket Lantern</h4>
+                <p class="note">Never runs out unless embarrassed.</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="icon">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <rect x="3" y="6" width="18" height="12" rx="2" fill="#fff" stroke="#efe7d6"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Whisper-Script Auto-Quill</h4>
+                <p class="note">Writes what you meant, not what you said.</p>
+              </div>
+            </div>
+
+          </div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Open hours: 8:03 PM — 8:07 PM (forest timezone)</div>
+        </aside>
+      </section>
+
+      <div class="grid">
+        <section id="about" class="panel">
+          <h3>About Elvric Moonwhisper</h3>
+          <p>Elvric hatched inside a repurposed cauldron on the 8th Crescent Glow. A lifelong tinkerer, he specializes in tiny glowing inventions, whisper-powered mechanisms, and the careful manipulation of mildly opinionated broomsticks.</p>
+          <div class="illustration">
+            <!-- simple illustrative scene -->
+            <svg viewBox="0 0 800 120" width="100%" height="120" preserveAspectRatio="xMidYMid meet">
+              <g fill="none" stroke="none">
+                <rect x="0" y="0" width="800" height="120" rx="8" fill="#fffaf5"/>
+                <g transform="translate(16,12)">
+                  <g transform="scale(0.8)">
+                    <circle cx="40" cy="60" r="10" fill="#ffd76b" opacity="0.95" />
+                    <rect x="68" y="44" width="58" height="32" rx="6" fill="#efe7d6"/>
+                    <path d="M150 70 q20 -20 40 0" stroke="#ffd76b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <g transform="translate(240,48)">
+                      <rect x="0" y="0" width="42" height="42" rx="8" fill="#f7f3ec"/>
+                      <circle cx="22" cy="10" r="6" fill="#ffd76b"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <aside id="services" class="panel">
+          <h3>Services & Products</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+            <div>
+              <strong>Firefly-Powered Pocket Lantern</strong>
+              <div class="note">A tiny lantern with the personality of one shy bug. Price: 3 gumdrops.</div>
+            </div>
+            <div>
+              <strong>Whisper-Script Auto-Quill</strong>
+              <div class="note">Leaves notes you wished you'd written. Price: 1 leaf + mild secret.</div>
+            </div>
+            <div>
+              <strong>Self-Heating Marshmallow Pebble</strong>
+              <div class="note">Eternal hot cocoa fuel. Price: 4 shiny buttons.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="experiments" class="panel" style="margin-top:14px">
+        <h3>Recent Experiments</h3>
+        <ul>
+          <li>Attempted to teach a blade of grass to whistle — partial success.</li>
+          <li>Prototype: Pocket Storm (size: jarable). Recall issued.</li>
+          <li>Successful: Self-Polishing Shoe Lace (now sells in three colors).</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="panel" style="margin-top:14px">
+        <h3>Contact the Workshop</h3>
+        <p class="note">Send a polite whisper toward your nearest firefly between 8:03 PM — 8:07 PM. If inconvenient, tap a spoon thrice and whisper "Shimmery-Pimmery".</p>
+        <form onsubmit="event.preventDefault();alert('Message delivered (probably).');this.reset();" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <input placeholder="Your name (or nickname)" style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          <input placeholder="Subject" style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+          <textarea placeholder="Your message (max 200 whispers)" rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+          <div style="display:flex;gap:8px;align-items:center"><button class="cta" type="submit">Send Whisper</button><div class="note">No real data collected.</div></div>
+        </form>
+      </section>
+
+      <section id="certs" class="panel" style="margin-top:14px">
+        <h3>Certificates & Achievements</h3>
+        <ol>
+          <li>Most Mildly Promising Intern — Twice</li>
+          <li>Runner-up: Least Dangerous Prototype (5x)</li>
+          <li>2021 Certificate of Temporary Spark Control (expired)</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© Moonwhistle Workshop — Tiny Wonders & Questionable Safety</div>
+      <div style="display:flex;gap:12px;align-items:center"><small class="note">forest timezone</small></div>
+    </footer>
+  </div>
+
+  <!-- small script for playful firefly animation -->
+  <script>
+    (function(){
+      // tiny random glowing dots background effect (lightweight)
+      const site=document.querySelector('.site');
+      const canvas=document.createElement('div');
+      canvas.style.position='absolute';canvas.style.pointerEvents='none';canvas.style.inset='32px';canvas.style.zIndex='0';
+      document.body.appendChild(canvas);
+      for(let i=0;i<10;i++){
+        const el=document.createElement('div');el.className='firefly';
+        el.style.position='absolute';el.style.left=Math.random()*80+'%';el.style.top=Math.random()*80+'%';
+        el.style.opacity=0;const dot=document.createElement('div');dot.className='dot';el.appendChild(dot);canvas.appendChild(el);
+        (function loop(e,delay){
+          setTimeout(()=>{
+            e.style.transition='opacity 700ms, transform 1200ms';
+            e.style.opacity=1; e.style.transform='translateY(-6px)';
+            setTimeout(()=>{e.style.opacity=0; e.style.transform='translateY(6px)';},900);
+            loop(e,Math.random()*3000+1200);
+          },delay);
+        })(el,Math.random()*1200);
+      }
+    })();
+  </script>
+</body>
+</html>
